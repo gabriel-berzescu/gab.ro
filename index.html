@@ -160,6 +160,9 @@
   .does ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
   .does li { padding: 4px 0; text-wrap: balance; }
   .does b { font-weight: 600; color: #fff; }
+  .does a { position: relative; text-decoration: none; border-bottom: 1px solid rgba(34, 230, 255, .5); transition: text-shadow .2s, border-color .2s; }
+  .does a::after { content: ""; position: absolute; inset: -9px -14px; }     /* one letter is a small thing to hit */
+  .does a:hover, .does a:focus-visible { text-shadow: 0 0 12px rgba(34, 230, 255, .8); border-color: var(--cyan); }
 
   .edge { margin: clamp(20px, 3.6vh, 34px) auto 0; max-width: 30em; color: var(--muted); font-size: 1.08rem; text-wrap: balance; }
   .edge .h { color: #ffd3f6; text-shadow: 0 0 12px rgba(255, 43, 214, .9); }
@@ -194,9 +197,10 @@
   .go:hover .plate span, .go:focus-visible .plate span { text-shadow: 0 0 16px rgba(255, 43, 214, .85); }
   .plate svg { display: block; color: var(--cyan); transition: transform .25s ease; }
   .go:hover .plate svg, .go:focus-visible .plate svg { transform: translateX(3px); }
+  .more { display: flex; gap: 26px; }                                /* the two small links stay together when the row wraps */
   .also { font-size: .97rem; border-bottom: 1px solid rgba(34, 230, 255, .5); transition: text-shadow .2s, border-color .2s; }
   .also:hover, .also:focus-visible { text-shadow: 0 0 12px rgba(34, 230, 255, .8); border-color: var(--cyan); }
-  .also:focus-visible { outline: 1px solid var(--cyan); outline-offset: 5px; }
+  .also:focus-visible, .does a:focus-visible { outline: 1px solid var(--cyan); outline-offset: 5px; }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -239,7 +243,7 @@
         <li><b>advise</b> on AI</li>
         <li><b>walk</b> in the forest</li>
         <li><b>teach</b> qigong</li>
-        <li><b>shitpoast</b> on X</li>
+        <li><b>shitpoast</b> on <a rel="me" href="https://x.com/gabriel_xnlg" aria-label="X, @gabriel_xnlg">X</a></li>
       </ul>
     </div>
 
@@ -248,7 +252,10 @@
     <nav class="out" aria-label="Elsewhere">
       <a class="go" href="https://gabriel-berzescu.github.io/"><span class="plate"><span>Projects
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1.5 8h12M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></span></a>
-      <a class="also" href="https://github.com/gabriel-berzescu">GitHub</a>
+      <span class="more">
+        <a class="also" rel="me" href="https://github.com/gabriel-berzescu">GitHub</a>
+        <a class="also" rel="me" href="https://x.com/gabriel_xnlg" aria-label="X, @gabriel_xnlg">X</a>
+      </span>
     </nav>
   </div>
 </main>
