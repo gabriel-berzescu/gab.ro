@@ -8,6 +8,10 @@ The source of [gab.ro](https://gab.ro/), published with GitHub Pages from the `m
 
 `CNAME` holds the custom domain; GitHub Pages reads it on every build.
 
+`llms.txt` is a short note addressed to AI agents, with the site's links. The same note sits in `index.html` as the
+hidden `#ai-note` block, for an agent that reads the page and never asks for the file; when one changes, change the
+other.
+
 ## The look
 
 The synthwave dusk of the projects index: the striped sun going down behind a grid, the name as a neon sign, the same
